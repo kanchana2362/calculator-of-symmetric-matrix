@@ -1,0 +1,88 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalue and Eigenvector Calculator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f7faff;
+    padding: 20px;
+  }
+  h2 {
+    color: #333;
+  }
+  table {
+    margin-top: 10px;
+    border-collapse: collapse;
+  }
+  input {
+    width: 60px;
+    text-align: center;
+    margin: 3px;
+    padding: 4px;
+  }
+  button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  pre {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <h2>Eigenvalue and Eigenvector Calculator (3×3 Matrix)</h2>
+  <p>Enter the elements of a 3×3 matrix below:</p>
+
+  <table>
+    <tr>
+      <td><input id="a11" value="2"></td>
+      <td><input id="a12" value="2"></td>
+      <td><input id="a13" value="1"></td>
+    </tr>
+    <tr>
+      <td><input id="a21" value="2"></td>
+      <td><input id="a22" value="3"></td>
+      <td><input id="a23" value="1"></td>
+    </tr>
+    <tr>
+      <td><input id="a31" value="1"></td>
+      <td><input id="a32" value="1"></td>
+      <td><input id="a33" value="2"></td>
+    </tr>
+  </table>
+
+  <button onclick="findEigen()">Find Eigenvalues & Eigenvectors</button>
+
+  <pre id="result"></pre>
+
+  <!-- Load math.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+  <script>
+    function findEigen() {
+      const A = [
+        [parseFloat(a11.value), parseFloat(a12.value), parseFloat(a13.value)],
+        [parseFloat(a21.value), parseFloat(a22.value), parseFloat(a23.value)],
+        [parseFloat(a31.value), parseFloat(a32.value), parseFloat(a33.value)]
+      ];
+
+      try {
+        const eig = math.eigs(A); // Use math.js eigenvalue function
+        let text = "Eigenvalues:\n" + JSON.stringify(eig.values, null, 2) + "\n\n";
+        text += "Eigenvectors (columns):\n" + JSON.stringify(eig.vectors, null, 2);
+        result.textContent = text;
+      } catch (err) {
+        result.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
